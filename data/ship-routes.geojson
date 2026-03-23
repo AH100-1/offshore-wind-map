@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "목포-제주 항로", "type": "여객", "traffic": "high" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[126.38, 34.78], [126.30, 34.50], [126.25, 34.20], [126.20, 33.80], [126.25, 33.50]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "인천-목포 연안 항로", "type": "화물", "traffic": "medium" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[126.50, 37.40], [126.30, 36.80], [126.10, 36.20], [125.90, 35.60], [126.00, 35.10], [126.38, 34.78]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "여수-제주 항로", "type": "여객", "traffic": "high" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[127.66, 34.74], [127.20, 34.40], [126.80, 34.00], [126.50, 33.60], [126.35, 33.45]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "부산-제주 항로", "type": "여객/화물", "traffic": "high" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[129.05, 35.10], [128.60, 34.70], [127.80, 34.20], [127.00, 33.70], [126.55, 33.50]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "군산-제주 항로", "type": "화물", "traffic": "low" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[126.60, 35.95], [126.20, 35.50], [125.90, 35.00], [125.80, 34.50], [126.00, 34.00], [126.20, 33.55]]
+      }
+    }
+  ]
+}

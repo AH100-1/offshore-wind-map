@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "신안군 양식어업구역", "type": "양식어업", "area_km2": 12.5 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[125.45, 34.70], [125.75, 34.70], [125.75, 34.95], [125.45, 34.95], [125.45, 34.70]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "영광군 마을어업구역", "type": "마을어업", "area_km2": 8.3 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[126.10, 35.20], [126.30, 35.20], [126.30, 35.35], [126.10, 35.35], [126.10, 35.20]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "부안군 정치망어업구역", "type": "정치망어업", "area_km2": 5.7 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[125.70, 35.45], [125.95, 35.45], [125.95, 35.60], [125.70, 35.60], [125.70, 35.45]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "완도군 정치망어업구역", "type": "정치망어업", "area_km2": 6.2 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[126.60, 34.10], [126.85, 34.10], [126.85, 34.25], [126.60, 34.25], [126.60, 34.10]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "제주 양식어업구역", "type": "양식어업", "area_km2": 3.8 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[126.05, 33.20], [126.30, 33.20], [126.30, 33.35], [126.05, 33.35], [126.05, 33.20]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "진도군 어업구역", "type": "양식어업", "area_km2": 9.1 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[126.00, 34.30], [126.25, 34.30], [126.25, 34.50], [126.00, 34.50], [126.00, 34.30]]]
+      }
+    }
+  ]
+}

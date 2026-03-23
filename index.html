@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공공주도 해상풍력 정보지도</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="header">
+  <div class="header-logo">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+    <span class="header-title">해상풍력 정보지도</span>
+    <span class="header-subtitle">공공주도 해상풍력 사업 현황</span>
+  </div>
+  <div class="header-right">
+    <div class="header-stats">
+      <span><span class="header-stat-value" id="stat-projects">-</span>사업</span>
+      <span><span class="header-stat-value" id="stat-capacity">-</span> MW</span>
+      <span><span class="header-stat-value" id="stat-operating">-</span>운영중</span>
+    </div>
+    <span class="header-badge">Prototype · Leaflet</span>
+  </div>
+</header>
+
+<!-- ── MAP AREA ── -->
+<div class="map-wrapper">
+  <div id="map"></div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" class="search-input" id="searchInput" placeholder="사업명, 지역명으로 검색..." oninput="handleSearch(event)" autocomplete="off" />
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- LAYER PANEL -->
+  <div class="layer-panel" id="layerPanel">
+    <div class="panel-header">
+      <h3>📑 레이어 관리</h3>
+      <button class="panel-close" onclick="togglePanel()">✕</button>
+    </div>
+
+    <div class="layer-group">
+      <div class="layer-group-title">사업 입지</div>
+      <div class="layer-item" onclick="toggleLayer('markers')">
+        <div class="layer-toggle active" id="toggle-markers"></div>
+        <div class="layer-color" style="background:var(--primary);border-radius:50%;"></div>
+        <div>
+          <div class="layer-label">해상풍력 사업 위치</div>
+          <div class="layer-sublabel">전체 사업 입지 표시</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="layer-group">
+      <div class="layer-group-title">공간정보 레이어</div>
+      <div class="layer-item" onclick="toggleLayer('fishing')">
+        <div class="layer-toggle" id="toggle-fishing"></div>
+        <div class="layer-color" style="background:var(--fishing)"></div>
+        <div>
+          <div class="layer-label">어업권 구역</div>
+          <div class="layer-sublabel">양식·마을·정치망어업</div>
+        </div>
+      </div>
+      <div class="layer-item" onclick="toggleLayer('route')">
+        <div class="layer-toggle" id="toggle-route"></div>
+        <div class="layer-color" style="background:var(--route)"></div>
+        <div>
+          <div class="layer-label">선박 항로</div>
+          <div class="layer-sublabel">해상 교통 주요 항로</div>
+        </div>
+      </div>
+      <div class="layer-item" onclick="toggleLayer('setback')">
+        <div class="layer-toggle" id="toggle-setback"></div>
+        <div class="layer-color" style="background:var(--setback)"></div>
+        <div>
+          <div class="layer-label">해안선 이격거리</div>
+          <div class="layer-sublabel">10km · 30km 기준선</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel toggle button -->
+  <button class="panel-toggle-btn" id="panelToggleBtn" onclick="togglePanel()">
+    <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+  </button>
+
+  <!-- INFO PANEL (상세정보) -->
+  <div class="info-panel" id="infoPanel">
+    <div class="info-hero">
+      <button class="info-close" onclick="closeInfoPanel()">✕</button>
+      <span class="info-status" id="info-status"></span>
+      <div class="info-name" id="info-name"></div>
+    </div>
+    <div class="info-body">
+      <div class="info-location" id="info-location">📍 </div>
+
+      <div class="info-stats">
+        <div class="info-stat">
+          <div class="info-stat-value" id="info-capacity"></div>
+          <div class="info-stat-label">발전용량</div>
+        </div>
+        <div class="info-stat">
+          <div class="info-stat-value" id="info-turbines"></div>
+          <div class="info-stat-label">터빈 수</div>
+        </div>
+        <div class="info-stat">
+          <div class="info-stat-value" id="info-area"></div>
+          <div class="info-stat-label">사업면적</div>
+        </div>
+        <div class="info-stat">
+          <div class="info-stat-value" id="info-year"></div>
+          <div class="info-stat-label">목표연도</div>
+        </div>
+      </div>
+
+      <div class="info-section-title">사업 상세</div>
+      <div class="info-detail-row">
+        <span class="info-detail-label">사업자</span>
+        <span class="info-detail-value" id="info-developer"></span>
+      </div>
+      <div class="info-detail-row">
+        <span class="info-detail-label">수심</span>
+        <span class="info-detail-value" id="info-depth"></span>
+      </div>
+      <div class="info-detail-row">
+        <span class="info-detail-label">해안 이격</span>
+        <span class="info-detail-value" id="info-distance"></span>
+      </div>
+
+      <div class="info-conflict" id="info-conflict" style="display:none">
+        <div class="info-conflict-title">⚠️ 어업권 충돌 분석</div>
+        <div class="info-conflict-text" id="info-conflict-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend-panel">
+    <div class="legend-title">📋 범례</div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-dot" style="border-color:var(--primary);background:rgba(11,61,145,0.15)"></div></div>
+      <span>해상풍력 사업 (계획/건설)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-dot" style="border-color:var(--accent);background:rgba(0,191,165,0.15)"></div></div>
+      <span>운영 중 사업</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-dot" style="border-color:#7C4DFF;background:rgba(124,77,255,0.15)"></div></div>
+      <span>부유식 (실증)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-area" style="border-color:var(--fishing);background:rgba(255,143,0,0.1)"></div></div>
+      <span>어업권 구역</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-line" style="background:var(--route)"></div></div>
+      <span>선박 항로</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-sym"><div class="legend-line" style="background:var(--setback);opacity:0.5"></div></div>
+      <span>이격거리 (10km/30km)</span>
+    </div>
+  </div>
+
+  <div class="data-note">※ 본 지도는 기술 검토용 샘플이며, 실제 공간데이터와 다를 수 있습니다 | 데이터 출처: 해양수산부, 한국에너지공단</div>
+</div>
+
+<script src="src/js/app.js"></script>
+</body>
+</html>
